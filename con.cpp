@@ -4,7 +4,7 @@
 #include <regex>
 
 int main() {
-  std::ifstream file("statementdec.txt");
+  std::ifstream file("stattocsvdec.txt");
   if (!file) {
     std::cerr << "Could not open file\n";
     return 1;
