@@ -11,12 +11,20 @@ int main() {
   }
 
   std::string line;
-  std::regex pat(R"(\s\s\d{2}\s[A-Z][a-z]{2}\s'\d{2})");
+  std::regex re(R"(\s{2}(\d{2}\s[A-Z][a-z]{2}\s'\d{2})\s+(.+?)\s+(\d+)\s+(.+?)\s+(.+))");
   while (std::getline(file, line)) {
-    if (std::regex_match(line.substr(0, 12), pat)) {
-
-      std::cout << line << '\n';
+    std::smatch m;
+    if (std::regex_match(line, re)) {
+      if (std::regex_search(line, m, re)) {
+        for (int i = 1; i < m.size(); i++) {
+          if (i == m.size() - 1) {
+            std::cout << m[i];
+          } else {
+            std::cout << m[i] << " | ";
+          }
+        }
+        std::cout << "\n";
+      }
     }
   }
-
 }
