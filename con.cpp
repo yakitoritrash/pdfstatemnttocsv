@@ -1,10 +1,10 @@
 #include <cstdlib>
 #include <fstream>
 #include <iostream>
+#include <map>
 #include <string>
 #include <vector>
 #include <regex>
-#include <iomanip>
 #include <cmath>
 
 struct Transaction {
@@ -13,6 +13,20 @@ struct Transaction {
   std::string ref;
   std::string amount;
   std::string balance;
+};
+std::map<std::string, std::string> Months = {
+  {"Jan", "1"},
+  {"Feb", "2"},
+  {"Mar", "3"},
+  {"Apr", "4"},
+  {"May", "5"},
+  {"Jun", "6"},
+  {"Jul", "7"},
+  {"Aug", "8"},
+  {"Sep", "9"},
+  {"Oct", "10"},
+  {"Nov", "11"},
+  {"Dec", "12"},
 };
 
 double parseMoney(const std::string& s) {
@@ -26,7 +40,6 @@ double parseMoney(const std::string& s) {
     a.erase(a.find(comma), comma.size());
   }
   double ret1 = std::stod(a);
-  //std::cout << std::fixed << std::setprecision(2) << ret1 << "\n";
   return ret1;
 }
 
@@ -74,12 +87,35 @@ int main() {
     }
   }
 
-
-
-  for (int i = 0; i < all_transactions.size(); i++) {
+  /*for (int i = 0; i < all_transactions.size(); i++) {
     if (correctbalances(all_transactions)) {
       std::cout << i<< ".\t" << all_transactions[i].date << " | " << all_transactions[i].details << " | " << all_transactions[i].ref << " | " << all_transactions[i].amount << " | " << all_transactions[i].balance << "\n";
       }
+  }*/
+
+
+  for (Transaction trans: all_transactions) {
+    std::string TempDate;
+    std::regex mon(R"([A-Z][a-z]{2})");
+    std::regex year(R"('(\d{2}))");
+    std::regex day(R"('^ (d{2}))");
+    std::smatch ear;
+    std::smatch month;
+    std::smatch da;
+    if (std::regex_match(trans.date, ear, year)) {
+      TempDate.append("20");
+      TempDate.append(ear[1]);
+      TempDate.append("-");
+    }
+    if (std::regex_match(trans.date, month, mon)) {
+      TempDate.append(Months[month[0]]);
+      TempDate.append("-");
+    }
+    if (std::regex_match(trans.date, da, day)) {
+      TempDate.append(da[1]);
+      TempDate.append("-");
+    }
+    std::cout << TempDate << "\n";
   }
 }
 
