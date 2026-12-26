@@ -15,15 +15,15 @@ struct Transaction {
   std::string balance;
 };
 std::map<std::string, std::string> Months = {
-  {"Jan", "1"},
-  {"Feb", "2"},
-  {"Mar", "3"},
-  {"Apr", "4"},
-  {"May", "5"},
-  {"Jun", "6"},
-  {"Jul", "7"},
-  {"Aug", "8"},
-  {"Sep", "9"},
+  {"Jan", "01"},
+  {"Feb", "02"},
+  {"Mar", "03"},
+  {"Apr", "04"},
+  {"May", "05"},
+  {"Jun", "06"},
+  {"Jul", "07"},
+  {"Aug", "08"},
+  {"Sep", "09"},
   {"Oct", "10"},
   {"Nov", "11"},
   {"Dec", "12"},
@@ -98,22 +98,21 @@ int main() {
     std::string TempDate;
     std::regex mon(R"([A-Z][a-z]{2})");
     std::regex year(R"('(\d{2}))");
-    std::regex day(R"('^ (d{2}))");
+    std::regex day(R"((\d{2}))");
     std::smatch ear;
     std::smatch month;
     std::smatch da;
-    if (std::regex_match(trans.date, ear, year)) {
+    if (std::regex_search(trans.date, ear, year)) {
       TempDate.append("20");
       TempDate.append(ear[1]);
       TempDate.append("-");
     }
-    if (std::regex_match(trans.date, month, mon)) {
-      TempDate.append(Months[month[0]]);
+    if (std::regex_search(trans.date, month, mon)) {
+      TempDate.append(Months.at(month[0]));
       TempDate.append("-");
     }
-    if (std::regex_match(trans.date, da, day)) {
-      TempDate.append(da[1]);
-      TempDate.append("-");
+    if (std::regex_search(trans.date, da, day)) {
+      TempDate.append(da[0]);
     }
     std::cout << TempDate << "\n";
   }
