@@ -1,4 +1,5 @@
 #include <cstdlib>
+#include <cwctype>
 #include <fstream>
 #include <iostream>
 #include <map>
@@ -7,6 +8,7 @@
 #include <regex>
 #include <cmath>
 #include <iomanip>
+#include <cctype>
 
 struct Transaction {
   std::string date;
@@ -30,6 +32,52 @@ std::map<std::string, std::string> Months = {
   {"Nov", "11"},
   {"Dec", "12"},
 };
+
+std::vector<std::pair<std::string, std::string>> rules = {
+  {"interest",   "Interest"},
+  {"add funds",  "Transfer"},
+  {"instamart",  "Groceries"},
+  {"blinkit",    "Groceries"},
+  {"zepto",      "Groceries"},
+  {"kirana",     "Groceries"},
+  {"daily need", "Groceries"},
+  {"anaj",       "Groceries"},
+  {"bazaar",     "Groceries"},
+  {"dairy",      "Groceries"},
+  {"swiggy",     "Dining"},
+  {"zomato",     "Dining"},
+  {"momo",       "Dining"},
+  {"burger",     "Dining"},
+  {"fast food",  "Dining"},
+  {"chai",       "Dining"},
+  {"dhani",      "Dining"},
+  {"hotel",      "Dining"},
+  {"lazeez",     "Dining"},
+  {"medical",    "Health"},
+  {"chemist",    "Health"},
+  {"fitness",    "Gym"},
+  {"beer",       "Alcohol"},
+  {"wine",       "Alcohol"},
+  {"petrol",     "Transit"},
+  {"bookmyshow", "Entertainment"},
+  {"hennes",     "Shopping"},
+  {"snapmint",   "Bills & Fees"},
+  {"laundry",    "Bills & Fees"},
+  {"shop",     "Groceries"},
+};
+
+std::string categorize(const std::string& details) {
+  std::string lower_deets;
+  for (char c: details) {
+    lower_deets.append(1, static_cast<char>(std::towlower(static_cast<unsigned char>(c))));
+  }
+  for (const std::pair<std::string, std::string>& rule: rules) {
+    if (lower_deets.find(rule.first) != std::string::npos) {
+      return rule.second;
+    }
+  }
+  return "Misc";
+}
 
 double parseMoney(const std::string& s) {
   std::string a = s;
@@ -87,11 +135,11 @@ std::string csvQuote(const std::string& s) {
 }
 
 void writeRow(Transaction& trans, std::ostream& o) {
-    o << parseDate(trans.date) << "," << std::fixed << std::setprecision(2) << parseMoney(trans.amount) << "," << "-" << "," << csvQuote(trans.details) << "," << csvQuote(trans.ref) << "," << "Slice" << "\n";
+    o << parseDate(trans.date) << "," << std::fixed << std::setprecision(2) << parseMoney(trans.amount) << "," << categorize(trans.details) << "," << csvQuote(trans.details) << "," << csvQuote(trans.ref) << "," << "Slice" << "\n";
 
 }
 int main() {
-  std::ifstream file("stattocsvdec.txt");
+  std::ifstream file("stat.txt");
   if (!file) {
     std::cerr << "Could not open file\n";
     return 1;
