@@ -14,6 +14,7 @@ struct Transaction {
   std::string amount;
   std::string balance;
 };
+
 std::map<std::string, std::string> Months = {
   {"Jan", "01"},
   {"Feb", "02"},
@@ -43,7 +44,6 @@ double parseMoney(const std::string& s) {
   return ret1;
 }
 
-
 bool correctbalances(const std::vector<Transaction>& all_transactions) {
   bool ret = true;
   for (size_t i = 1; i < all_transactions.size(); i++) {
@@ -55,6 +55,26 @@ bool correctbalances(const std::vector<Transaction>& all_transactions) {
     }
   }
   return ret;
+}
+
+std::string parseDate(const std::string& s) {
+    std::string TempDate;
+    std::regex date(R"((\d{2})\s([A-Z][a-z]{2})\s'(\d{2}))");
+    std::smatch d;
+    if (std::regex_search(s, d, date)) {
+      std::string year = d[3];
+      std::string month = Months.at(d[2]);
+      std::string day = d[1];
+
+      TempDate.append("20");
+      TempDate.append(d[3]);
+      TempDate.append("-");
+      TempDate.append(Months.at(d[2]));
+      TempDate.append("-");
+      TempDate.append(d[1]);
+    }
+    std::cout << TempDate << "\n";
+    return TempDate;
 }
 
 int main() {
@@ -95,26 +115,7 @@ int main() {
 
 
   for (Transaction trans: all_transactions) {
-    std::string TempDate;
-    std::regex mon(R"([A-Z][a-z]{2})");
-    std::regex year(R"('(\d{2}))");
-    std::regex day(R"((\d{2}))");
-    std::smatch ear;
-    std::smatch month;
-    std::smatch da;
-    if (std::regex_search(trans.date, ear, year)) {
-      TempDate.append("20");
-      TempDate.append(ear[1]);
-      TempDate.append("-");
-    }
-    if (std::regex_search(trans.date, month, mon)) {
-      TempDate.append(Months.at(month[0]));
-      TempDate.append("-");
-    }
-    if (std::regex_search(trans.date, da, day)) {
-      TempDate.append(da[0]);
-    }
-    std::cout << TempDate << "\n";
+    parseDate(trans.date);
   }
 }
 
