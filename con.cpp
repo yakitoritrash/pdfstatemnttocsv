@@ -1,9 +1,11 @@
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <string>
 #include <vector>
 #include <regex>
 #include <iomanip>
+#include <cmath>
 
 struct Transaction {
   std::string date;
@@ -29,18 +31,15 @@ double parseMoney(const std::string& s) {
 }
 
 
-bool correctbalances(const std::vector<Transaction> all_transactions) {
-  bool ret = false;
-  for (int i = 1; i < all_transactions.size(); i++) {
-    if (parseMoney(all_transactions[i - 1].balance) + parseMoney(all_transactions[i].amount) == parseMoney(all_transactions[i].balance)) {
-      ret = true;
-    };
-  }
-  if (ret == false) {
-    std::cout << "false";
-  }
-  if (ret == true) {
-    std::cout << "true";
+bool correctbalances(const std::vector<Transaction>& all_transactions) {
+  bool ret = true;
+  for (size_t i = 1; i < all_transactions.size(); i++) {
+    double expected = parseMoney(all_transactions[i - 1].balance) + parseMoney(all_transactions[i].amount);
+    double actual = parseMoney(all_transactions[i].balance);
+
+    if (std::abs(actual - expected) > 0.0005) {
+      ret = false;
+    }
   }
   return ret;
 }
@@ -78,10 +77,9 @@ int main() {
 
 
   for (int i = 0; i < all_transactions.size(); i++) {
-    std::cout << i<< ".\t" << all_transactions[i].date << " | " << all_transactions[i].details << " | " << all_transactions[i].ref << " | " << all_transactions[i].amount << " | " << all_transactions[i].balance << "\n";
+    if (correctbalances(all_transactions)) {
+      std::cout << i<< ".\t" << all_transactions[i].date << " | " << all_transactions[i].details << " | " << all_transactions[i].ref << " | " << all_transactions[i].amount << " | " << all_transactions[i].balance << "\n";
+      }
   }
-
-  std::cout << "///////////////////////////////////////////\n";
-  correctbalances(all_transactions);
 }
 
