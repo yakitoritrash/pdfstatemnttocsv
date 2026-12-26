@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <regex>
+#include <iomanip>
 
 struct Transaction {
   std::string date;
@@ -23,7 +24,25 @@ double parseMoney(const std::string& s) {
     a.erase(a.find(comma), comma.size());
   }
   double ret1 = std::stod(a);
+  //std::cout << std::fixed << std::setprecision(2) << ret1 << "\n";
   return ret1;
+}
+
+
+bool correctbalances(const std::vector<Transaction> all_transactions) {
+  bool ret = false;
+  for (int i = 1; i < all_transactions.size(); i++) {
+    if (parseMoney(all_transactions[i - 1].balance) + parseMoney(all_transactions[i].amount) == parseMoney(all_transactions[i].balance)) {
+      ret = true;
+    };
+  }
+  if (ret == false) {
+    std::cout << "false";
+  }
+  if (ret == true) {
+    std::cout << "true";
+  }
+  return ret;
 }
 
 int main() {
@@ -57,6 +76,7 @@ int main() {
   }
 
 
+
   for (int i = 0; i < all_transactions.size(); i++) {
     std::cout << i<< ".\t" << all_transactions[i].date << " | " << all_transactions[i].details << " | " << all_transactions[i].ref << " | " << all_transactions[i].amount << " | " << all_transactions[i].balance << "\n";
   }
@@ -66,3 +86,4 @@ int main() {
   double x = parseMoney("₹-70,036.03");
   std::cout << x;
 }
+
