@@ -12,6 +12,20 @@ struct Transaction {
   std::string balance;
 };
 
+double parseMoney(const std::string& s) {
+  std::string a = s;
+  const std::string ruppee = "₹";
+  const std::string comma = ",";
+  if (a.find(ruppee) != std::string::npos) {
+    a.erase(a.find(ruppee), ruppee.size());
+  }
+  while (a.find(comma) != std::string::npos) {
+    a.erase(a.find(comma), comma.size());
+  }
+  double ret1 = std::stod(a);
+  return ret1;
+}
+
 int main() {
   std::ifstream file("stattocsvdec.txt");
   if (!file) {
@@ -41,7 +55,14 @@ int main() {
       }
     }
   }
+
+
   for (int i = 0; i < all_transactions.size(); i++) {
     std::cout << i<< ".\t" << all_transactions[i].date << " | " << all_transactions[i].details << " | " << all_transactions[i].ref << " | " << all_transactions[i].amount << " | " << all_transactions[i].balance << "\n";
   }
+
+  std::cout << "///////////////////////////////////////////\n";
+
+  double x = parseMoney("₹-70,036.03");
+  std::cout << x;
 }
