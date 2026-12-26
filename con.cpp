@@ -4,6 +4,14 @@
 #include <regex>
 
 int main() {
+  typedef struct Transaction {
+    std::string date;
+    std::string details;
+    std::string ref;
+    std::string amount;
+    std::string balance;
+  } Transaction_details;
+
   std::ifstream file("stattocsvdec.txt");
   if (!file) {
     std::cerr << "Could not open file\n";
