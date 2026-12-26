@@ -82,8 +82,6 @@ int main() {
   }
 
   std::cout << "///////////////////////////////////////////\n";
-
-  double x = parseMoney("₹-70,036.03");
-  std::cout << x;
+  correctbalances(all_transactions);
 }
 
