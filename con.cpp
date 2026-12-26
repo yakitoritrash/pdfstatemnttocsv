@@ -14,8 +14,9 @@ int main() {
   std::regex pat(R"(\s\s\d{2}\s[A-Z][a-z]{2}\s'\d{2})");
   while (std::getline(file, line)) {
     if (std::regex_match(line.substr(0, 12), pat)) {
-        std::cout << line << '\n';
-      }
+
+      std::cout << line << '\n';
+    }
   }
 
 }
