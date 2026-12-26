@@ -6,6 +6,7 @@
 #include <vector>
 #include <regex>
 #include <cmath>
+#include <iomanip>
 
 struct Transaction {
   std::string date;
@@ -59,18 +60,36 @@ bool correctbalances(const std::vector<Transaction>& all_transactions) {
 
 std::string parseDate(const std::string& s) {
     std::string TempDate;
-    std::regex date(R"((\d{2})\s([A-Z][a-z]{2})\s'(\d{2}))");
+    static std::regex date(R"((\d{2})\s([A-Z][a-z]{2})\s'(\d{2}))");
     std::smatch d;
     if (std::regex_search(s, d, date)) {
       std::string year = d[3];
       std::string month = Months.at(d[2]);
       std::string day = d[1];
       TempDate.append("20" + year + "-" + month + "-" + day);
+    } else {
+      std::cerr << "Date couldn't be parsed";
     }
-    std::cout << TempDate << "\n";
     return TempDate;
 }
 
+std::string csvQuote(const std::string& s) {
+  std::string res = "\"";
+  for (char c: s) {
+    if (c == '"') {
+      res.append("\"\"");
+    } else {
+      res.append(1, c);
+    }
+  }
+  res.append("\"");
+  return res;
+}
+
+void writeRow(Transaction& trans, std::ostream& o) {
+    o << parseDate(trans.date) << "," << std::fixed << std::setprecision(2) << parseMoney(trans.amount) << "," << "-" << "," << csvQuote(trans.details) << "," << csvQuote(trans.ref) << "," << "Slice" << "\n";
+
+}
 int main() {
   std::ifstream file("stattocsvdec.txt");
   if (!file) {
@@ -107,9 +126,23 @@ int main() {
       }
   }*/
 
+  if (!correctbalances(all_transactions)) {
+    std::cerr << "THERE IS SOME BALANCE ISSUE" << "\n"; 
+    return 1;
+  }
 
-  for (Transaction trans: all_transactions) {
-    parseDate(trans.date);
+
+
+  std::ofstream o_file("output.csv");
+  if (!o_file) {
+    std::cerr << "There was a trouble outputing the file" << "\n";
+    return 1;
+  }
+
+  o_file << "Date,Amount,Category,Title,Note,Account\n"; 
+
+  for (Transaction& trans: all_transactions) {
+    writeRow(trans, o_file);
   }
 }
 
