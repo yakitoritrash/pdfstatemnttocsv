@@ -1,6 +1,7 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <vector>
 #include <regex>
 
 struct Transaction {
@@ -22,26 +23,21 @@ int main() {
 
   std::string line;
   std::regex re(R"(\s{2}(\d{2}\s[A-Z][a-z]{2}\s'\d{2})\s+(.+?)\s+(\d+)\s+(.+?)\s+(.+))");
+  std::regex cont(R"(^ {17}(\S.*)$)");
+  std::smatch conti;
   while (std::getline(file, line)) {
+    Transaction trans;
     std::smatch m;
-    if (std::regex_match(line, re)) {
-      if (std::regex_search(line, m, re)) {
-        Transaction trans;
-        trans.date = m[1];
-        trans.details= m[2];
-        trans.ref = m[3];
-        trans.amount = m[4];
-        trans.balance = m[5];
-        all_transactions.push_back(trans);
-        /*for (int i = 1; i < m.size(); i++) {
-          if (i == m.size() - 1) {
-            std::cout << m[i];
-          } else {
-            std::cout << m[i] << " | ";
-          }
-        }
-        std::cout << "\n";
-        */
+    if (std::regex_match(line, m, re)) {
+      trans.date = m[1];
+      trans.details= m[2];
+      trans.ref = m[3];
+      trans.amount = m[4];
+      trans.balance = m[5];
+      all_transactions.push_back(trans);
+    } else if (std::regex_match(line,conti, cont)) {
+      if (!all_transactions.empty()) {
+        all_transactions.back().details.append(conti[1]);
       }
     }
   }
