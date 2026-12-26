@@ -65,13 +65,7 @@ std::string parseDate(const std::string& s) {
       std::string year = d[3];
       std::string month = Months.at(d[2]);
       std::string day = d[1];
-
-      TempDate.append("20");
-      TempDate.append(d[3]);
-      TempDate.append("-");
-      TempDate.append(Months.at(d[2]));
-      TempDate.append("-");
-      TempDate.append(d[1]);
+      TempDate.append("20" + year + "-" + month + "-" + day);
     }
     std::cout << TempDate << "\n";
     return TempDate;
